@@ -14,8 +14,8 @@
 #define WT9932P4_TINY        0x00
 #define JS_ESP32P4_M3_DEV    0x01
 
-// #define PCB_TYPE             WT9932P4_TINY
-#define PCB_TYPE             JS_ESP32P4_M3_DEV
+#define PCB_TYPE             WT9932P4_TINY
+// #define PCB_TYPE             JS_ESP32P4_M3_DEV
 
 /**
  * @brief WT9932P4_TINY

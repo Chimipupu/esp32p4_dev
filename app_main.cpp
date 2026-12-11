@@ -26,8 +26,7 @@ const char *p_pcb_name_str = "WT9932P4-Tiny";
 
 // ---------------------------------------------------
 // [Static]
-static char *p_chip_model_str = NULL;
-static float s_chip_rev = 0;
+static uint32_t s_chip_rev = 0;
 static uint32_t s_cpu_freq_MHz = 0;
 static uint8_t s_cpu_core_num = 0;
 static uint8_t s_flash_size_mega_byte = 0;
@@ -52,10 +51,8 @@ static void _mcu_init(void)
     app_neopixel_init(RGBLED_PIN, RGBLED_NUM, RGBLED_MAX_BRIGHTNESS);
 #endif
 
-    // ESP32のチップの種類とリビジョンを取得
-    p_chip_model_str = (char *)ESP.getChipModel();
-    tmp_u32 = ESP.getChipRevision();
-    s_chip_rev = (float)tmp_u32 / 100.0f;
+    // ESP32-P4のチップリビジョンを取得
+    s_chip_rev = ESP.getChipRevision();
 
     // CPUのクロック周波数とコア数を取得
     s_cpu_freq_MHz = getCpuFrequencyMhz();
@@ -87,8 +84,12 @@ void pcb_info(void)
 {
     Serial.printf("-------------------------------\n");
     Serial.printf("PCB: %s\n", p_pcb_name_str);
-    Serial.printf("ESP32 Chip Model: %s\n", p_chip_model_str);
-    Serial.printf("ESP32 Chip Rev: v%.01f\n", s_chip_rev);
+    if(s_chip_rev >= 300) {
+        Serial.printf("ESP32-P4X\n");
+    } else {
+        Serial.printf("ESP32-P4\n");
+    }
+    Serial.printf("Chip Rev: v%u\n", s_chip_rev);
     Serial.printf("CPU Clock: %lu MHz\n", s_cpu_freq_MHz);
     Serial.printf("CPU Core: x%d\n", s_cpu_core_num);
     Serial.printf("Flash Size: %d MB\n", s_flash_size_mega_byte);
